@@ -1,0 +1,92 @@
+/* Disco de Cifras — estilos
+   Um só arquivo, dividido em seções na mesma ordem em que aparecem na página. */
+
+/* ==== 1. Base: cores, tipografia, botões e acessibilidade ==== */
+/* VOICE: moderno e direto, como a página do Curiosidades pelo Mundo; frases curtas para aluninhos.
+   IDEA: um painel de agente secreto à noite, com o disco de madeira como peça principal.
+   PICTURE: o disco grande sobre o fundo escuro de letras cifrando.
+   COLOUR and TYPE: quase-preto, vidro translúcido, verde #588157 em todo destaque; bordas quadradas e sem contorno; Roboto 900 nos títulos, Special Elite só na mensagem cifrada, Gothic Joker no disco.
+   LAYOUT: barra de vidro no topo, título enorme em dois tons, disco à esquerda e painel de vidro à direita; empilha no celular. */
+:root{color-scheme:dark;--bg:#07080b;--ink:#eef1f6;--mut:#a9b2c3;--line:rgb(255 255 255/.12);--glass:rgb(13 16 23/.74);--red:#588157;--acc:#588157}
+*{box-sizing:border-box;min-width:0}
+body{font-synthesis:none;margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+button{font:500 16px Roboto,"Helvetica Neue",Arial,sans-serif;min-height:44px;border-radius:999px;border:1px solid var(--line);background:rgb(255 255 255/.06);color:var(--ink);padding:0 18px;cursor:pointer;transition:background .15s}
+button:hover{background:rgb(255 255 255/.12)}
+button:focus-visible,textarea:focus-visible,svg:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+@font-face{font-family:"Gothic Joker";src:url("../assets/fonts/GothicJoker.ttf") format("truetype");font-display:swap}
+/* bordas quadradas e sem contorno: tudo se separa só pela cor de fundo */
+button,.key,.seg,.seg button,.strip,.panel,.tabs,.tabs button,textarea,.out,.hint{border:0!important;border-radius:0!important}
+.top{border-bottom:0!important}
+/* textos corridos justificados */
+.lead,.hint,.tip:not(#copied){text-align:justify;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ==== 2. Abertura: grade de letras que se embaralham e a palavra CRIPTOGRAFIA ==== */
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:hidden;transition:opacity .9s ease,transform .9s ease;font:300 var(--fs,48px)/1.15 "Josefin Sans",sans-serif}
+#intro.bg{z-index:0;pointer-events:none;background:transparent}
+#intro.bg #go,#intro.bg #skip{display:none}
+.wrap,.top{position:relative;z-index:1;transition:opacity .8s ease,transform .8s ease}
+body.intro .wrap,body.intro .top{opacity:0;transform:scale(.97);visibility:hidden}
+#grid{user-select:none}
+#grid .r{display:flex;white-space:nowrap;height:1.15em}
+#grid span{display:inline-block;flex:none;width:.78em;text-align:center;color:rgb(255 255 255/.07);transition:color .4s}
+#grid span.k{color:#8f8a64;transition:color .5s}
+#intro:has(#go:hover) #grid span.k,#intro:has(#go:focus-visible) #grid span.k{color:#588157}
+#skip{position:absolute;right:16px;bottom:16px;font-size:15px}
+#go{position:absolute;background:transparent;border:0;padding:0;min-height:0;cursor:pointer;display:none}
+#go:hover{background:transparent}
+#go.show{display:block}
+#go:focus-visible{outline:none}
+
+/* ==== 3. Título, disco e barra de controles ==== */
+.top{position:sticky;top:0;z-index:5;background:rgb(5 7 13/.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgb(255 255 255/.08)}
+.top .in{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.brand span{color:var(--red)}
+.top small{color:var(--mut);font-size:14px}
+@media(max-width:520px){.top small{display:none}}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 56px}
+.kick{font-style:italic;color:var(--acc);font-size:clamp(18px,2vw,24px);margin:0 0 6px}
+.big{font-size:clamp(52px,9vw,120px);line-height:.9;font-weight:900;letter-spacing:-.045em;margin:0 0 18px;text-wrap:balance}
+.big span{color:var(--red)}
+#tw{white-space:nowrap;display:inline-block}
+#tw i{font-style:normal;display:inline-block;width:.62em;text-align:center;letter-spacing:0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:#d9deea;max-width:56ch;margin:0 0 clamp(24px,4vw,44px)}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.disc{position:relative;width:100%;max-width:560px;margin:0 auto}
+.disc svg{width:100%;height:auto;display:block;touch-action:none;filter:drop-shadow(0 24px 40px rgb(0 0 0/.65))}
+#rot{transform-box:view-box;transform-origin:200px 200px;cursor:grab}
+#rot.anim{transition:transform .35s cubic-bezier(.2,.8,.3,1.2)}
+#rot.drag{cursor:grabbing}
+.ol{cursor:pointer}
+.on{fill:#fff!important}
+.strip{margin:22px auto 0;max-width:560px;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:24px;padding:14px;display:grid;gap:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.key{font:700 22px Roboto,sans-serif;background:rgb(255 255 255/.06);border:1px solid var(--line);border-radius:999px;padding:7px 18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.key b{color:var(--acc)}
+svg.mouse:focus{outline:none}
+.shift{background:var(--red);color:#fff;border-color:var(--red)}
+.shift[hidden]{display:none}
+@media(max-width:440px){.bar{gap:6px}.key{font-size:17px;padding:6px 12px}#left,#right{padding:0 13px}}
+.seg{display:flex;align-items:center;gap:4px;background:rgb(255 255 255/.05);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg span{font-size:14px;color:var(--mut);padding:0 8px 0 10px}
+.seg button{border:0;background:none;min-height:38px;padding:0 14px}
+.seg button[aria-pressed=true],#showK[aria-pressed=true]{background:#fff;color:#0b0f19}
+
+/* ==== 4. Painel da mensagem secreta (cifrar / decifrar / desafio) ==== */
+.panel{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.panel h2{font-size:clamp(28px,3vw,40px);line-height:1;font-weight:900;letter-spacing:-.03em;margin:0 0 18px}
+.panel h2 span{color:var(--red)}
+.tabs{display:flex;gap:4px;margin-bottom:18px;background:rgb(255 255 255/.05);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{flex:1;border:0;background:none;font-weight:700}
+.tabs button[aria-pressed=true]{background:#fff;color:#0b0f19}
+label{font-size:14px;font-weight:500;color:var(--mut);display:block;margin-bottom:8px}
+textarea{width:100%;min-height:100px;font:18px/1.45 Roboto,sans-serif;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgb(255 255 255/.05);color:var(--ink);resize:vertical;margin-bottom:16px}
+.out{font:clamp(22px,3vw,30px)/1.3 "Special Elite","Courier New",monospace;letter-spacing:.03em;min-height:2.6em;padding:16px 18px;margin:0 0 16px;background:#588157;color:#fff;overflow-wrap:anywhere}
+.out:empty::before{content:"A mensagem aparece aqui";color:rgb(255 255 255/.8);font:16px Roboto,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#chal{background:#fff;color:#0b0f19;border-color:#fff;font-weight:700}
+.hint{margin:16px 0 0;padding:14px 16px;background:#588157;color:#fff;font-size:16px}
+.hint:empty{display:none}
+.tip{font-size:14px;color:var(--mut);margin:16px 0 0}
