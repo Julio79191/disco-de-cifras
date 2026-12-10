@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disco de Cifras</title>
+<meta name="description" content="Disco de cifras interativo para ensinar criptografia às crianças: gire o anel, cifre e decifre mensagens e resolva desafios com contas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&family=Josefin+Sans:wght@300;600&family=Special+Elite&family=Playfair+Display&family=Bebas+Neue&family=Cinzel&family=Courier+Prime&family=Abril+Fatface&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="intro">
+<div id="intro" role="img" aria-label="Abertura: CRIPTOGRAFIA. Toque para entrar."><div id="grid"></div><button id="go" tabindex="-1" aria-label="Entrar: CRIPTOGRAFIA"></button><button id="skip">Pular ›</button></div>
+<div class="wrap">
+<header>
+<h1 class="big" aria-label="Disco de cifras">Disco de <span id="tw" aria-hidden="true">cifras</span></h1>
+<p class="lead">Segure o anel de dentro e gire. Cada letra de fora ganha um par secreto embaixo dela. Toque numa letra de fora para ver o par dela.</p>
+</header>
+<div class="main">
+<section>
+<div class="disc"><svg id="svg" viewBox="0 0 400 400" tabindex="0" role="application" aria-label="Disco de cifras. Use as setas para girar o anel de dentro."></svg></div>
+<div class="strip">
+<div class="bar">
+<button id="left" aria-label="Girar para a esquerda">↺</button>
+<span class="key" id="key" aria-live="polite"></span>
+<span class="key shift" id="shift" aria-live="polite"></span>
+<button id="right" aria-label="Girar para a direita">↻</button>
+</div>
+<div class="bar">
+<div class="seg" role="group" aria-label="O que aparece no anel de dentro">
+<span>Anel de dentro</span>
+<button id="mLet" aria-pressed="true">A B C</button>
+<button id="mNum" aria-pressed="false">1 2 3</button>
+</div>
+<button id="zero">Zerar</button>
+<button id="showK" aria-pressed="true">Mostrar chave</button>
+</div>
+</div>
+</section>
+<section class="panel">
+<h2>Mensagem <span>secreta</span></h2>
+<div class="tabs" role="group" aria-label="O que fazer">
+<button id="tEnc" aria-pressed="true">Cifrar</button>
+<button id="tDec" aria-pressed="false">Decifrar</button>
+</div>
+<label for="inp" id="inpL">Escreva sua mensagem</label>
+<textarea id="inp" spellcheck="false">OLA TURMA</textarea>
+<label id="outL">Mensagem cifrada</label>
+<div class="out" id="out" aria-live="polite"></div>
+<div class="row">
+<button id="copy">Copiar</button>
+<button id="chal">Novo desafio</button>
+<span id="copied" class="tip" style="margin:0"></span>
+</div>
+<p class="hint" id="hint"></p>
+<p class="tip">Acentos e ç viram letras simples (é → E, ç → C). Espaços e pontuação ficam como estão.</p>
+</section>
+</div>
+</div>
+<script src="js/disco.js"></script>
+<script src="js/titulo.js"></script>
+<script src="js/abertura.js"></script>
+</body>
+</html>
